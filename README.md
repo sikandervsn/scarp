@@ -15,7 +15,7 @@ GitHub's shared computers differ so much that the same code can take twice as lo
 * **Looks twice.** What stands out is measured again, and only what shows up both times is reported.
 * **Fair to both.** The order changes every time, and both folders have paths of equal length.
 
-> **Also here: the [night watch for AI](night/README.md).** Asks your AI your own questions every night and tells you when the answers really got worse. Unlike this check it uses our server, which receives only counts. Free for public projects. Website: [scarp.sikandervsn.workers.dev](https://scarp.sikandervsn.workers.dev)
+> **Also here: the [night watch for AI](night/README.md).** Asks your AI your own questions every night and tells you when the answers really got worse. Unlike this check it uses our server, which receives only counts. Free for public projects. Website: [driftsure.pages.dev](https://driftsure.pages.dev)
 
 ## Start
 
