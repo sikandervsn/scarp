@@ -1,3 +1,5 @@
+> **This project is now called Driftsure: [sikandervsn/driftsure](https://github.com/sikandervsn/driftsure).** This copy goes on working, new versions appear only there.
+
 # SCARP: is this pull request slower?
 
 GitHub's shared computers differ so much that the same code can take twice as long from one run to the next. So this add-on does not compare with old numbers. It builds the version **before** your pull request too, and measures both **in turns on the same computer**.

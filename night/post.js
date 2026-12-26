@@ -1,5 +1,5 @@
 // Asks our service. Whatever happens to it, your job goes on.
-const HOME = 'https://scarp.sikandervsn.workers.dev', PATIENCE = 40_000, TRIES = 3;
+const HOME = 'https://driftsure.pages.dev', PATIENCE = 40_000, TRIES = 3;
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
 /** way: for example /v1/speed. what: what cannot be judged otherwise. good: is this an answer? */
