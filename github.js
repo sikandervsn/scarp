@@ -30,9 +30,12 @@ export const talk = ({ env, token, fetch }) => async (method, where, body, { may
   throw new Error(`GitHub answered ${answer.status} to ${method} ${where}.${why}`);
 };
 
+/** Anybody can write our sign into a comment. Only a program or somebody who may change the project counts as us. */
+export const trusted = (x) => x.user?.type === 'Bot' || ['OWNER', 'MEMBER', 'COLLABORATOR'].includes(x.author_association);
+
 /** On a commit: a new comment. On a pull request: one comment that is kept up to date. `sign`: how our own comment is recognised. */
 export async function tell(api, { sha, pull }, body, sign) {
   if (!pull) return api('POST', `/commits/${sha}/comments`, { body });
-  const old = (await api('GET', `/issues/${pull}/comments?per_page=100`, null, { may: true })) ?? [], ours = Array.isArray(old) && old.find((c) => c.body?.startsWith(sign));
+  const old = (await api('GET', `/issues/${pull}/comments?per_page=100`, null, { may: true })) ?? [], ours = Array.isArray(old) && old.find((c) => c.body?.startsWith(sign) && trusted(c));
   return ours ? api('PATCH', `/issues/comments/${ours.id}`, { body }) : api('POST', `/issues/${pull}/comments`, { body });
 }

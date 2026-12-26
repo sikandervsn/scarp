@@ -42,8 +42,9 @@ function second(home, base) {
   return { sha, dir, close: () => { try { git(home, 'worktree', 'remove', '--force', dir); } catch { /* the computer is thrown away anyway */ } } };
 }
 
+const own = (env = process.env) => Object.fromEntries(Object.entries(env).filter(([k]) => !k.toUpperCase().startsWith('INPUT_')));   // the key for GitHub is among our settings
 function sh(command, cwd) {
-  const windows = process.platform === 'win32', r = spawnSync(windows ? command : `set -eo pipefail\n${command}`, { cwd, shell: windows || '/bin/bash', encoding: 'utf8', maxBuffer: 2 ** 30, stdio: ['ignore', 'pipe', 'inherit'] });
+  const windows = process.platform === 'win32', r = spawnSync(windows ? command : `set -eo pipefail\n${command}`, { cwd, env: own(), shell: windows || '/bin/bash', encoding: 'utf8', maxBuffer: 2 ** 30, stdio: ['ignore', 'pipe', 'inherit'] });
   if (r.error) throw r.error;
   if (r.status !== 0) throw new Error(`The command ended with ${r.status ?? r.signal}: ${command}`);
   return r.stdout;
